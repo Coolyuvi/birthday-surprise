@@ -1,0 +1,1 @@
+Add personal memory photos to this folder when ready. Update the Polaroid cards in index.html to reference your files, for example: <img src="assets/shwet-memory-1.jpg" alt="A favourite memory with Shwet">.

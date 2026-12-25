@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171322">
+  <meta name="description" content="A little birthday surprise made with love for Shwet.">
+  <title>A Little Surprise for Shwet ✨</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="#start" aria-label="A little surprise home"><span class="wordmark-icon">✳</span> little moments</a>
+    <div class="topbar-right">
+      <div class="progress" aria-label="Surprise progress"><span id="progressFill"></span></div>
+      <span class="step-count" id="stepCount">A SURPRISE FOR SHWET</span>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="Toggle soft birthday music"><span class="sound-icon">♫</span><span id="soundLabel">Sound off</span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 0: Gift box -->
+    <section class="scene scene-active" id="scene-gift" data-scene="0" aria-labelledby="gift-title">
+      <div class="scene-inner gift-scene">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE MOMENT, MADE JUST FOR YOU <span class="eyebrow-line"></span></p>
+        <h1 id="gift-title">Hey, <em>Shwet.</em></h1>
+        <p class="intro-copy">There is something waiting for you.<br>Take a breath, make a little wish, and open it.</p>
+        <button class="gift-button" id="openGift" type="button" aria-label="Open your birthday surprise">
+          <span class="gift-halo"></span>
+          <span class="gift-box" aria-hidden="true">
+            <span class="gift-lid"><span class="lid-bow bow-left"></span><span class="lid-bow bow-right"></span></span>
+            <span class="gift-body"><span class="gift-ribbon-vertical"></span><span class="gift-ribbon-horizontal"></span></span>
+            <span class="gift-spark spark-a">✦</span><span class="gift-spark spark-b">✧</span><span class="gift-spark spark-c">✦</span>
+          </span>
+          <span class="gift-button-label">OPEN YOUR SURPRISE <span>↗</span></span>
+        </button>
+        <p class="tiny-note">P.S. This little experience is best enjoyed with the sound on.</p>
+      </div>
+      <div class="scene-footer"><span>01</span><span>THE SURPRISE BEGINS</span><span>SCROLL LESS, FEEL MORE</span></div>
+    </section>
+
+    <!-- 1: Letter -->
+    <section class="scene" id="scene-letter" data-scene="1" aria-labelledby="letter-title" hidden>
+      <div class="scene-inner letter-layout">
+        <div class="letter-art" aria-hidden="true">
+          <svg class="heart-drawing" viewBox="0 0 300 270" role="img" aria-label="A hand-drawn heart">
+            <path d="M150 238 C130 218 37 159 37 91 C37 29 116 13 150 73 C184 13 263 29 263 91 C263 159 170 218 150 238Z" />
+          </svg>
+          <span class="heart-spark hs-one">✦</span><span class="heart-spark hs-two">✧</span><span class="heart-spark hs-three">·</span>
+          <div class="letter-seal">with<br>love <span>♥</span></div>
+        </div>
+        <div class="letter-content">
+          <p class="eyebrow">A NOTE JUST FOR YOU</p>
+          <h2 id="letter-title">A few words<br><em>from the heart.</em></h2>
+          <div class="letter-paper"><p class="letter-greeting">Dear Shwet,</p><p id="typedLetter" class="typed-letter" aria-live="polite"></p><span class="typing-cursor" id="typingCursor"></span><p class="letter-sign">With lots of warmth, <span>♥</span></p></div>
+          <button class="primary-button" id="toCake" type="button">There's more for you <span>→</span></button>
+        </div>
+      </div>
+      <div class="scene-footer"><span>02</span><span>A LITTLE NOTE</span><span>MADE WITH CARE</span></div>
+    </section>
+
+    <!-- 2: Cake -->
+    <section class="scene" id="scene-cake" data-scene="2" aria-labelledby="cake-title" hidden>
+      <div class="scene-inner cake-scene">
+        <p class="eyebrow">MAKE A WISH, SHWET</p>
+        <h2 id="cake-title">A little sweetness<br>for your <em>day.</em></h2>
+        <p class="scene-subtitle">Tap the candle flame to make your birthday wish.</p>
+        <div class="cake-stage">
+          <div class="cake-glow"></div>
+          <div class="cake-plate"></div>
+          <div class="cake cake-bottom"><span class="icing-drip drip-one"></span><span class="icing-drip drip-two"></span><span class="icing-drip drip-three"></span><span class="cake-dot dot-one"></span><span class="cake-dot dot-two"></span><span class="cake-dot dot-three"></span></div>
+          <div class="cake cake-top"><span class="top-icing"></span><span class="cake-flower flower-one">✿</span><span class="cake-flower flower-two">✿</span></div>
+          <div class="candle-wrap"><div class="candle"><span class="candle-stripe"></span></div><button class="flame-button" id="blowCandle" type="button" aria-label="Blow out the candle"><span class="flame" id="flame"></span></button><span class="smoke" id="smoke"></span></div>
+          <div class="cake-confetti cake-confetti-one">✦</div><div class="cake-confetti cake-confetti-two">✧</div><div class="cake-confetti cake-confetti-three">♥</div>
+        </div>
+        <p class="wish-message" id="wishMessage" aria-live="polite">One little wish. Make it a good one. ✨</p>
+        <button class="primary-button" id="toMemories" type="button" disabled>See your little memories <span>→</span></button>
+      </div>
+      <div class="scene-footer"><span>03</span><span>MAKE A WISH</span><span>LET IT COME TRUE</span></div>
+    </section>
+
+    <!-- 3: Memories -->
+    <section class="scene" id="scene-memories" data-scene="3" aria-labelledby="memories-title" hidden>
+      <div class="scene-inner memories-scene">
+        <p class="eyebrow">LITTLE THINGS, BIG FEELINGS</p>
+        <h2 id="memories-title">A gallery of <em>good things.</em></h2>
+        <p class="scene-subtitle">A few spaces for moments worth keeping. These cards are ready for your favourite photos.</p>
+        <div class="memory-deck" id="memoryDeck">
+          <article class="polaroid polaroid-one"><div class="memory-photo photo-one"><span class="photo-symbol">☀</span><span class="photo-caption-small">sunny days</span></div><p>Little rays of happiness</p><span class="tape"></span></article>
+          <article class="polaroid polaroid-two"><div class="memory-photo photo-two"><span class="photo-symbol">✿</span><span class="photo-caption-small">the lovely details</span></div><p>Beautiful in-between moments</p><span class="tape"></span></article>
+          <article class="polaroid polaroid-three"><div class="memory-photo photo-three"><span class="photo-symbol">☾</span><span class="photo-caption-small">dream a little</span></div><p>More memories to come</p><span class="tape"></span></article>
+        </div>
+        <div class="memory-controls"><button class="round-button" id="memoryPrev" type="button" aria-label="Previous memory">←</button><span id="memoryCount">01 / 03</span><button class="round-button" id="memoryNext" type="button" aria-label="Next memory">→</button></div>
+        <button class="primary-button" id="toCoupons" type="button">A few little gifts await <span>→</span></button>
+      </div>
+      <div class="scene-footer"><span>04</span><span>MEMORY LANE</span><span>KEEP THE GOOD ONES</span></div>
+    </section>
+
+    <!-- 4: Scratch coupons -->
+    <section class="scene" id="scene-coupons" data-scene="4" aria-labelledby="coupons-title" hidden>
+      <div class="scene-inner coupons-scene">
+        <p class="eyebrow">THREE LITTLE SURPRISES</p>
+        <h2 id="coupons-title">Scratch to <em>reveal.</em></h2>
+        <p class="scene-subtitle">Rub each card with your finger or mouse to uncover your birthday treats.</p>
+        <div class="coupon-grid">
+          <article class="coupon-card"><div class="coupon-reward"><span class="coupon-icon">☕</span><p class="coupon-kicker">YOUR LITTLE TREAT</p><h3>A favourite<br>snack date</h3><p>Something yummy, just for you.</p></div><canvas class="scratch-layer" aria-label="Scratch to reveal treat one"></canvas><span class="coupon-number">GIFT 01</span></article>
+          <article class="coupon-card"><div class="coupon-reward"><span class="coupon-icon">♡</span><p class="coupon-kicker">A LITTLE PROMISE</p><h3>One big<br>happy hug</h3><p>Redeemable whenever you need one.</p></div><canvas class="scratch-layer" aria-label="Scratch to reveal treat two"></canvas><span class="coupon-number">GIFT 02</span></article>
+          <article class="coupon-card"><div class="coupon-reward"><span class="coupon-icon">✿</span><p class="coupon-kicker">JUST BECAUSE</p><h3>A day full<br>of smiles</h3><p>Your choice, your pace, your day.</p></div><canvas class="scratch-layer" aria-label="Scratch to reveal treat three"></canvas><span class="coupon-number">GIFT 03</span></article>
+        </div>
+        <p class="scratch-status" id="scratchStatus" aria-live="polite">0 of 3 surprises revealed</p>
+        <button class="primary-button" id="toFinale" type="button" disabled>Save the best for last <span>→</span></button>
+      </div>
+      <div class="scene-footer"><span>05</span><span>JUST FOR YOU</span><span>THE FUN IS IN THE REVEAL</span></div>
+    </section>
+
+    <!-- 5: Finale -->
+    <section class="scene finale-scene" id="scene-finale" data-scene="5" aria-labelledby="finale-title" hidden>
+      <canvas class="fireworks-canvas" id="fireworksCanvas" aria-hidden="true"></canvas>
+      <div class="finale-balloons" aria-hidden="true"><span>♡</span><span>✦</span><span>♡</span><span>✧</span><span>♡</span></div>
+      <div class="scene-inner finale-content">
+        <p class="eyebrow">AND ONE LAST THING...</p>
+        <div class="finale-sparkle">✧</div>
+        <h2 id="finale-title">Happy Birthday,<br><em>Shwet!</em></h2>
+        <p class="finale-message">May the year ahead bring you lovely surprises, peaceful moments, big laughs and countless reasons to smile.</p>
+        <div class="finale-heart">♥</div>
+        <p class="finale-signoff">YOU DESERVE ALL THE GOOD THINGS.</p>
+        <button class="primary-button" id="replay" type="button">Experience it again <span>↻</span></button>
+      </div>
+      <div class="scene-footer"><span>06</span><span>THE GRAND FINALE</span><span>WITH LOVE, ALWAYS</span></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
